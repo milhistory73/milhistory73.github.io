@@ -57,7 +57,7 @@ p{margin:0 0 14px;max-width:68ch}
 .bar em{font-style:normal;font-weight:500;opacity:.85;margin-left:8px}
 .bar.out{background:transparent;color:#1b231e;padding:0}
 .bar.out::before{content:"";width:var(--w);height:36px;background:var(--c,var(--green));margin-right:8px;flex:none}
-.bar.out.rev::before{margin-right:0;margin-left:8px}
+.bar.out.rev::before{order:2;margin-right:0;margin-left:8px}
 .note{font-size:14px;color:#4c5650;margin:6px 0 0}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 56px;align-items:start}
 .book{aspect-ratio:2/3;max-width:300px;width:100%;background:linear-gradient(160deg,#2a4a37,#132a1d);color:#f2efe4;padding:26px 22px;display:flex;flex-direction:column;box-shadow:10px 12px 0 var(--khaki);position:relative;overflow:hidden}
@@ -254,7 +254,7 @@ const draw=()=>{
       const right=r.l/100*W+label+px>W;
       bar.style.setProperty('--w',Math.max(px,6)+'px');
       bar.style.setProperty('--c',r.on?'var(--red)':'var(--green)');
-      if(right){bar.style.right=(100-r.l-r.w)+'%';bar.style.flexDirection='row-reverse';bar.style.setProperty('--w',Math.max(px,6)+'px');bar.classList.add('rev')}
+      if(right){bar.style.right=(100-r.l-r.w)+'%';bar.classList.add('rev')}
       else bar.style.left=r.l+'%';
     }
     bar.textContent=r.n;
